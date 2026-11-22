@@ -423,6 +423,89 @@ document.addEventListener('DOMContentLoaded', () => {
             ]
         },
         {
+            id: 'forced-continuity',
+            title: 'Forced Continuity',
+            company: 'TU Berlin, Digital Markets',
+            meta: 'Dark Patterns · Platform Economics · Behavioral Economics',
+            date: '2026',
+            summary: 'Why free trials that quietly turn into paid subscriptions, with a maze on the way out, pay off so well on digital markets, and what a fair exit would look like.',
+            content: [
+                {
+                    image: 'assets/img/research/forced-continuity/easy-in-hard-out.gif',
+                    alt: 'Animation: one click on Start free trial, then a long maze to the Cancel button while monthly charges add up and a discount popup tries to stop the exit.',
+                    caption: 'One click in, a maze out: the trial turns paid without asking, the bill keeps running while you look for the exit, and right before the door there is one more offer to stay.',
+                    fit: 'full'
+                },
+                `<em>Forced Continuity as a Manipulation Technique on Digital Markets</em>`,
+                `This summer, a German consumer protection office published a case that sounds
+                made up. A woman paid a service to cancel a subscription for her. Instead of
+                cancelling it, the service signed her up for a new one. She paid to get out
+                and ended up deeper in.`,
+                `It is the extreme version of something almost everyone knows. Starting a free
+                trial takes one tap. Leaving takes a login, three menus, an "are you sure?"
+                discount, and a survey about your feelings. And 2026 is the year this stopped
+                being a small annoyance: in January a Munich court ruled that one of the
+                world's biggest software companies had hidden its cancel option too well, since
+                June every business selling contracts online in Germany needs a withdrawal
+                button on top of the cancel button it already had to offer, and the EU is
+                drafting a Digital Fairness Act aimed squarely at subscription traps. When
+                lawmakers have to mandate buttons one at a time, the problem is not one bad
+                interface.`,
+                `The pattern has a name: forced continuity. A free or cheap start quietly rolls
+                into a paid contract, nobody asks you again at the moment the money starts, and
+                getting out costs far more effort than getting in. Auto-renewal by itself is
+                fine. A yearly plan that reminds you before it renews and lets you cancel the
+                same way you signed up is just convenient. It becomes manipulation when all
+                three come together: you are not told when it matters, doing nothing means
+                paying, and the exit is harder than the entrance.`,
+                {
+                    image: 'assets/img/research/forced-continuity/steps-in-vs-out.svg',
+                    caption: 'Getting in versus getting out. The step counts are illustrative, what matters is the ratio: every extra step on the way out is another chance to give up and do it later.',
+                    fit: 'full'
+                },
+                `Why does it work so well? Mostly not because people are fooled, but because of
+                how we think about our future selves. We overestimate how much we will use
+                something and how reliably we will remember to cancel. A well known study of
+                gym members found that people on monthly, automatically renewing contracts were
+                17 percent more likely to still be paying after a year than people whose annual
+                contract simply ran out, even though the monthly members paid extra for the
+                freedom to quit anytime. Add a charge that is disconnected from actually using
+                the thing, and more subscriptions than anyone can keep track of, and doing
+                nothing takes care of the rest.`,
+                `The part I found most interesting is why digital markets are such fertile
+                ground for it. A gym still has to clean the showers for members who never show
+                up. A streaming service or a software plan costs almost nothing to deliver for
+                one more month. That makes the most profitable customer the one who pays and
+                does not use it at all, because their entire fee is margin. On top of that,
+                platforms know exactly who is about to leave and when, so the trial length, the
+                timing of a reminder, and the wording of a retention offer can all be tuned to
+                keep cancellations as low as possible. The price you end up paying stops
+                tracking how much you value the product and starts tracking how closely you pay
+                attention.`,
+                `It also does not stay inside a single subscription. Every plan you forget to
+                cancel makes the next platform more expensive to try, so people stick to fewer
+                services, markets concentrate, and with fewer alternatives around, keeping
+                people in gets even cheaper. Meanwhile the dashboards look great: user numbers
+                and customer lifetime value go up while actual activity does not. Even reviews
+                and ratings, usually the fix for hidden information online, miss it entirely,
+                because they are written at the moment of purchase, never on the way out.`,
+                {
+                    image: 'assets/img/research/forced-continuity/self-reinforcing-loop.svg',
+                    caption: 'How forced continuity feeds itself: forgotten subscriptions raise the cost of using several platforms, users consolidate, markets concentrate, and fewer alternatives make the tactic cheaper to keep using. Along the way, the metrics look healthier than the customer relationships behind them.',
+                    fit: 'full'
+                },
+                `The fix I argue for is simple enough to check: leaving should never take more
+                effort than joining, counted in steps, channel switches, and minutes. In
+                practice that means a reminder before a trial turns paid, retention offers only
+                after the cancellation has gone through, a pause or a cheaper plan for people
+                who clearly are not using the product, and treating revenue from unused
+                subscriptions as an early warning sign rather than a win. The bigger lever,
+                though, is not another ban but visibility: once you can see how easy it is to
+                leave before you sign up, an easy exit turns into a selling point instead of a
+                cost.`
+            ]
+        },
+        {
             id: 'plant-disease-classification',
             title: 'Plant Disease Classification',
             company: 'TU Berlin, AI in Human-Water Systems',
@@ -430,6 +513,10 @@ document.addEventListener('DOMContentLoaded', () => {
             date: '2026',
             summary: 'A fine-tuned Xception model that reads potato leaf disease from a photo with over 99% accuracy, wrapped in a web app anyone can actually use.',
             content: [
+                {
+                    embed: 'assets/img/research/plant-disease-classification/cnn-plant-disease-notebook.html',
+                    title: 'CNN Plant Disease Classification, full notebook'
+                },
                 `Plant disease destroys 20 to 40 percent of the world's crops every year, and
                 most of it is still caught by a person walking the field and looking at
                 leaves. For potatoes, the world's fourth largest food crop, that person is
@@ -437,7 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 yield loss. This project asked how much of that inspection a single photo,
                 read by a fine-tuned neural network, could replace.`,
                 {
-                    image: 'assets/img/projects/plant-disease-classification/pd_three_inputs.jpg?v=2',
+                    image: 'assets/img/research/plant-disease-classification/pd_three_inputs.jpg?v=2',
                     caption: 'Same leaf, three inputs: one early blight leaf sliced across the color, grayscale, and segmented versions of PlantVillage. Each square is one of the 216 test leaves, the red ones were misclassified.',
                     fit: 'full'
                 },
@@ -459,7 +546,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 six epochs. The tanh activation in that head was a deliberate choice, in my
                 documented trials it beat ReLU on validation accuracy.`,
                 {
-                    image: 'assets/img/projects/plant-disease-classification/pd_training_pipeline.jpg?v=2',
+                    image: 'assets/img/research/plant-disease-classification/pd_training_pipeline.jpg?v=2',
                     caption: 'The training pipeline: 2,152 leaves split 80/10/10, augmented on the fly, and fed through Xception and a small classifier head. The prediction on the right is a real test leaf.',
                     fit: 'full'
                 },
@@ -471,7 +558,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 blight gets mistaken in both directions, and healthy recall drops to 88% on a
                 class that makes up only 7 percent of the data.`,
                 {
-                    image: 'assets/img/projects/plant-disease-classification/pd_confusion_matrices.jpg?v=2',
+                    image: 'assets/img/research/plant-disease-classification/pd_confusion_matrices.jpg?v=2',
                     caption: 'Confusion matrices for all three models on the same 216 test leaves, rows are the true class and columns the prediction: color misses 2, grayscale 12, and segmented 1.',
                     fit: 'full'
                 },
@@ -485,7 +572,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 where anyone can upload a leaf photo, pick a model or run all three side by
                 side, and get a diagnosis back in under a second and a half.`,
                 {
-                    image: 'assets/img/projects/plant-disease-classification/pd_web_app.jpg?v=2',
+                    image: 'assets/img/research/plant-disease-classification/pd_web_app.jpg?v=2',
                     caption: 'Plant Disease Detector: pick a model or compare all three, drop in a leaf, and get a diagnosis, confidence, and inference time from each, with the last five scans kept in the browser.',
                     fit: 'full'
                 },
@@ -744,6 +831,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 accessible alternative to resource-intensive physically based groundwater
                 models, without requiring the massive datasets or specialised hydrogeological
                 expertise those models demand.`,
+                `Scaling and evaluating deep architectures across 238 individual monitoring
+                stations required an automated, friction-free training pipeline and substantial
+                compute. If you're interested in the technical setup—how I streamlined the
+                training workflows or secured free NVIDIA H100 GPU compute for these
+                benchmarks—feel free to reach out. I'm always happy to share practical insights,
+                discuss model architectures, or exchange ideas on compute optimization.`,
                 {
                     media: [
                         {
@@ -756,9 +849,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     ];
 
-    const researchIds = ['machine-behavior-agent-norms', 'bachelors-thesis'];
+    // Research entries are shown in the order listed here.
+    const researchIds = ['machine-behavior-agent-norms', 'forced-continuity', 'plant-disease-classification', 'bachelors-thesis'];
     const projects = allProjects.filter((project) => !researchIds.includes(project.id));
-    const researchItems = allProjects.filter((project) => researchIds.includes(project.id));
+    const researchItems = researchIds
+        .map((id) => allProjects.find((project) => project.id === id))
+        .filter(Boolean);
 
     const researchNav = document.getElementById('research-nav');
     const researchDetail = document.getElementById('research-detail');
@@ -843,6 +939,19 @@ document.addEventListener('DOMContentLoaded', () => {
                     </figure>
                 `;
             }
+            if (block && block.embed) {
+                return `
+                    <figure class="research-embed">
+                        <div class="research-embed-frame">
+                            <iframe data-src="${block.embed}" title="${block.title || project.title}" allowfullscreen></iframe>
+                            <button class="research-embed-fullscreen" type="button" aria-label="Show in fullscreen">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
+                                <span>Fullscreen</span>
+                            </button>
+                        </div>
+                    </figure>
+                `;
+            }
             if (block && block.media) {
                 return `
                     <div class="research-media">
@@ -880,6 +989,48 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
+    // Embedded documents are large, so only load them in the container that is
+    // actually visible (desktop detail pane or mobile accordion, not both).
+    function activateEmbeds(container) {
+        if (!container || container.offsetParent === null) return;
+        container.querySelectorAll('.research-embed').forEach((embed) => {
+            const iframe = embed.querySelector('iframe[data-src]');
+            const button = embed.querySelector('.research-embed-fullscreen');
+            if (!iframe) return;
+            iframe.src = iframe.dataset.src;
+            iframe.removeAttribute('data-src');
+            if (!button) return;
+            button.addEventListener('click', () => {
+                const frame = embed.querySelector('.research-embed-frame');
+                if ((document.fullscreenElement || document.webkitFullscreenElement) === frame) {
+                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                    return;
+                }
+                const request = frame.requestFullscreen || frame.webkitRequestFullscreen;
+                if (request) {
+                    const result = request.call(frame);
+                    if (result && typeof result.catch === 'function') {
+                        result.catch(() => window.open(iframe.src, '_blank', 'noopener'));
+                    }
+                } else {
+                    window.open(iframe.src, '_blank', 'noopener');
+                }
+            });
+        });
+    }
+
+    const toggleFullscreenLabel = () => {
+        const active = document.fullscreenElement || document.webkitFullscreenElement;
+        document.querySelectorAll('.research-embed-frame').forEach((frame) => {
+            const label = frame.querySelector('.research-embed-fullscreen span');
+            const isActive = frame === active;
+            if (label) label.textContent = isActive ? 'Exit fullscreen' : 'Fullscreen';
+            frame.querySelector('.research-embed-fullscreen')?.setAttribute('aria-label', isActive ? 'Exit fullscreen' : 'Show in fullscreen');
+        });
+    };
+    document.addEventListener('fullscreenchange', toggleFullscreenLabel);
+    document.addEventListener('webkitfullscreenchange', toggleFullscreenLabel);
+
     function animateDetailCard(container) {
         const card = container.querySelector('.research-detail-card');
         if (card) {
@@ -906,6 +1057,7 @@ document.addEventListener('DOMContentLoaded', () => {
         panel.innerHTML = buildDetailArticleHTML(project);
         activeButton.insertAdjacentElement('afterend', panel);
         animateDetailCard(panel);
+        activateEmbeds(panel);
     }
 
     function renderResearchDetail() {
@@ -915,6 +1067,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         researchDetail.innerHTML = buildDetailArticleHTML(project);
         animateDetailCard(researchDetail);
+        activateEmbeds(researchDetail);
         updateMobileAccordion(activeProjectId ? project : null);
     }
 
