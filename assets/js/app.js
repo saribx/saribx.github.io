@@ -1,6 +1,116 @@
 document.addEventListener('DOMContentLoaded', () => {
     const allProjects = [
         {
+            id: 'xdesign-hackathon',
+            title: 'Diarium (Hackathon win)',
+            company: 'XDesign Hackathon',
+            meta: 'three.js · ElevenLabs · Voice Diary',
+            date: '2026',
+            summary: 'Spotify Wrapped for your life: a diary you speak, bound into a 3D book every week, read back by a tape recorder, and delivered as a box.',
+            content: [
+                `Every December, Spotify Wrapped tells you what your year sounded like, and
+                YouTube and half the apps on your phone do the same. I wanted that for life
+                itself, not for what I streamed. But a recap of your life needs something to
+                recap, and that something is a diary. So the idea became Diarium, and instead
+                of waiting a whole year, it hands you your recap every week and every month.
+                At the XDesign Hackathon in Berlin, we built it in one day and won Best Design
+                out of the top nine teams that pitched.`,
+                {
+                    image: 'assets/img/projects/xdesign-hackathon/diarium_cover.webp',
+                    caption: 'Every week gets its own book. This one is green leather, under a warm desk lamp.'
+                },
+                `Diarium is a diary you speak. You talk for a minute and the page writes
+                itself. At the end of the week, it is bound into a real-looking 3D book with
+                handwriting, taped photos, train tickets, receipts, and stickers. Every week
+                stands on a shelf, and a tape recorder reads it back to you.`,
+                `A memo should keep more than your words. If you record it sitting on the
+                beach, the waves come with it. A dog barking, someone walking past, the tram
+                outside: the sounds around you get recreated as sound effects and layered
+                under the entry. The location is saved too, and from OpenStreetMap the place
+                becomes an AI-generated 3D scene with you in it as a figure, frozen at the
+                moment you spoke. Reading an old entry is then less like reading and more
+                like stepping back in, with the sound, the place, and the people.`,
+                {
+                    image: 'assets/img/projects/xdesign-hackathon/diarium_spread.webp',
+                    caption: 'A day in the Italy diary: two photos taped in, a pressed edelweiss, the rifugio receipt, and one line in highlighter.',
+                    fit: 'full'
+                },
+                `Most of the work went into making virtual materials feel real: leather, aged
+                paper, brushed metal. The book is actual geometry in three.js, with boards, a
+                curved spine, and two page stacks that grow and shrink as you read. Page turns
+                are not animations played from images, they are computed every frame: the
+                corner leads, the paper bends without stretching, sags, and settles. You can
+                grab a corner and turn it yourself.`,
+                {
+                    image: 'assets/img/projects/xdesign-hackathon/diarium_page_turn.webp',
+                    caption: 'Dragging a page corner by hand. The sheet bends, casts its shadow on the next page, and lands.',
+                    fit: 'full'
+                },
+                `The shelf turns a timeline into something you read from across the room.
+                Each diary has its own binding, leather, cloth, canvas, or kraft, and its
+                thickness follows the number of photos inside, so a fuller week is literally
+                a thicker book.`,
+                {
+                    image: 'assets/img/projects/xdesign-hackathon/diarium_shelf.webp',
+                    caption: 'The shelf: hover a diary to pull it out, click it to open.'
+                },
+                `ElevenLabs was the main sponsor of the hackathon, and their models carry the
+                whole audio side. Every cassette is one diary: press play and the week is read
+                back over the sound effects of the place it happened. You pick a reader that
+                fits the moment, in the demo a storyteller, a late-night radio host, or a voice
+                note to a friend, or you clone your own voice and hear your week told by
+                yourself. Seeing everyone light up when the reels started spinning was the
+                best part of the day.`,
+                {
+                    image: 'assets/img/projects/xdesign-hackathon/diarium_recorder.webp',
+                    caption: 'The tape recorder playing the Italy diary. Leather on the books, metal on the recorder.'
+                },
+                `The part I am most excited about is the box. Once a week or once a month,
+                your recap arrives as a box you open: the book of that week, letters, a
+                cassette for the tape recorder, stamps from the places you went, and enamel
+                pins for the moments that earned one. It can live entirely in the app, but the
+                physical version is the one I really want to exist, designed well enough
+                that getting it in the mail feels like an event.`,
+                {
+                    image: 'assets/img/projects/xdesign-hackathon/diarium_box.webp',
+                    caption: 'My concept for the box: the week\'s book, the cassette, a set of pins, sealed letters, passport stamps, and a photo from the trip.',
+                    fit: 'full'
+                },
+                `I brought the team together, pushed the idea, and set the creative
+                direction. Filip Hlavsa, our design
+                specialist, made the tape recorder and the leather and metal controls. Oscar
+                Grillborzer made the stickers and map pins, and Martin Kaiser did the AI
+                engineering.`,
+                `Thanks to XDesign Club for running the day, to CODE University of Applied
+                Sciences and The Delta for hosting, and to the jury. Congratulations to
+                Wunderbuch on the Grand Prize. You can try Diarium yourself below.`,
+                {
+                    media: [
+                        {
+                            label: 'Live Demo',
+                            url: 'https://diarium-61d.pages.dev'
+                        },
+                        {
+                            label: 'GitHub',
+                            url: 'https://github.com/kaiser-data/diarium-designx'
+                        },
+                        {
+                            label: 'Martin Kaiser LinkedIn Post',
+                            url: 'https://www.linkedin.com/posts/martin-kaiser-ai_xdesignhackathon-xdesignclub-productdesign-ugcPost-7536757915513151488-2dRX/'
+                        },
+                        {
+                            label: 'CODE University LinkedIn Post',
+                            url: 'https://www.linkedin.com/posts/design-is-the-differentiator-this-weekend-ugcPost-7536358627180273664-EwbT/'
+                        },
+                        {
+                            label: 'XDesign Club',
+                            url: 'https://www.xdesign.club'
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             id: 'berlin-citizen-fund',
             title: 'Berlin Citizen Fund (Hackathon win)',
             company: 'Berlin Auf Die Eins, BAD1',
