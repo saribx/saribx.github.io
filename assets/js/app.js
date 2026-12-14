@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'xdesign-hackathon',
             title: 'Diarium (Hackathon win)',
-            company: 'XDesign Hackathon',
+            company: 'XDesign x CODE University Hackathon',
             meta: 'three.js · ElevenLabs · Voice Diary',
             date: '2026',
             summary: 'Spotify Wrapped for your life: a diary you speak, bound into a 3D book every week, read back by a tape recorder, and delivered as a box.',
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 itself, not for what I streamed. But a recap of your life needs something to
                 recap, and that something is a diary. So the idea became Diarium, and instead
                 of waiting a whole year, it hands you your recap every week and every month.
-                At the XDesign Hackathon in Berlin, we built it in one day and won Best Design
+                At the XDesign x Code University Hackathon in Berlin, we built it in one day and won Best Design
                 out of the top nine teams that pitched.`,
                 {
                     image: 'assets/img/projects/xdesign-hackathon/diarium_cover.webp',
@@ -101,6 +101,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         {
                             label: 'CODE University LinkedIn Post',
                             url: 'https://www.linkedin.com/posts/design-is-the-differentiator-this-weekend-ugcPost-7536358627180273664-EwbT/'
+                        },
+                        {
+                            label: 'Jury Post about the Project',
+                            url: 'https://www.linkedin.com/posts/jonny-caspari-bb0812192_i-think-i-told-a-lie-the-weird-thing-is-share-7538142982873518080-bamk/'
                         },
                         {
                             label: 'XDesign Club',
@@ -782,6 +786,17 @@ document.addEventListener('DOMContentLoaded', () => {
             ]
         },
         {
+            id: 'agentic-business-process-benchmark',
+            title: 'Benchmarking Agentic Business Process Execution',
+            company: 'TU Berlin & T-Labs',
+            meta: 'AI Agents · Business Processes · Benchmarking',
+            date: '2026',
+            summary: 'Currently Conducting',
+            content: [
+                `Currently Conducting`
+            ]
+        },
+        {
             id: 'machine-behavior-agent-norms',
             title: 'Do AI Agents Develop Social Norms?',
             company: 'Max Planck Institute x TU Berlin, Machine and Behavior',
@@ -960,7 +975,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     // Research entries are shown in the order listed here.
-    const researchIds = ['machine-behavior-agent-norms', 'forced-continuity', 'plant-disease-classification', 'bachelors-thesis'];
+    const researchIds = ['agentic-business-process-benchmark', 'machine-behavior-agent-norms', 'forced-continuity', 'plant-disease-classification', 'bachelors-thesis'];
     const projects = allProjects.filter((project) => !researchIds.includes(project.id));
     const researchItems = researchIds
         .map((id) => allProjects.find((project) => project.id === id))
