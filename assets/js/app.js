@@ -407,6 +407,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 on CPU, so the tool runs without needing a GPU. The frontend is React and
                 TypeScript, with D3.js rendering the neuron histograms, the weight matrix, and the
                 per class activation distributions as you interact with the graph.`,
+                {
+                    image: 'assets/img/projects/neural-network-visualization-platform/architecture_sketches.jpg',
+                    caption: 'Twenty 8×8 samples from the XAI-TRIS dataset, next to my handwritten architecture sketches: the upload format, the input-to-first-layer view, and the whiteboard plan for frontend and backend.',
+                    fit: 'full'
+                },
                 `We tested it against XAI-TRIS, a benchmark with known ground truth explanations
                 across linear, multiplicative, rotation, and XOR classification tasks. It
                 confirmed what the paper behind it found: popular XAI methods often struggle to
