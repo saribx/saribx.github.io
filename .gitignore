@@ -1,2 +1,7 @@
 .DS_Store
 .idea/
+
+# Source material for research entries (local only, never published)
+assets/img/research/agentic-business-process-benchmark/architecture-and-open-decisions-2026-12-15.pdf
+assets/img/research/agentic-business-process-benchmark/milestone-1-slides-2026-12-11.pptx
+assets/img/research/agentic-business-process-benchmark/project-portfolio.md
