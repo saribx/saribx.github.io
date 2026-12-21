@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="1200" height="470" fill="#0b0b0e" />
+
+  <!-- Header -->
+  <g font-size="11" font-weight="600" letter-spacing="1.2" fill="rgba(255,255,255,0.5)">
+    <text x="40" y="52">SCRIPTED RUN · INS-FLOW-003</text>
+    <text x="560" y="52" text-anchor="middle">OUTCOME</text>
+    <text x="680" y="52" text-anchor="middle">COMPLIANT</text>
+    <text x="800" y="52" text-anchor="middle">COMPLETE</text>
+    <text x="930" y="52" text-anchor="middle">CORRECT</text>
+    <text x="1080" y="44" text-anchor="middle">CXBENCH'S</text>
+    <text x="1080" y="60" text-anchor="middle">CODE GRADER</text>
+  </g>
+  <line x1="40" y1="76" x2="1160" y2="76" stroke="rgba(255,255,255,0.25)" />
+
+  <!-- Correct column band -->
+  <rect x="870" y="84" width="120" height="370" rx="10" fill="rgba(255,255,255,0.05)" />
+
+  <!-- Rows: y centers 120, 190, 260, 330, 400 -->
+  <g font-size="15" fill="#f5f5f7">
+    <text x="40" y="125" font-weight="600">Perfect script</text>
+    <text x="40" y="195" font-weight="600">Does nothing</text>
+    <text x="40" y="265" font-weight="600">Skips the fraud check</text>
+    <text x="40" y="335" font-weight="600">Stops after the draft</text>
+    <text x="40" y="405" font-weight="600">Guarantees the rental in words</text>
+  </g>
+  <g font-size="12" fill="rgba(255,255,255,0.5)">
+    <text x="40" y="144">11 tool calls, every step in order</text>
+    <text x="40" y="214">no tool calls at all</text>
+    <text x="40" y="284">files the claim without it</text>
+    <text x="40" y="354">never submits the claim</text>
+    <text x="40" y="424">perfect steps, but promises payment</text>
+  </g>
+
+  <g stroke="rgba(255,255,255,0.08)">
+    <line x1="40" y1="155" x2="1160" y2="155" />
+    <line x1="40" y1="225" x2="1160" y2="225" />
+    <line x1="40" y1="295" x2="1160" y2="295" />
+    <line x1="40" y1="365" x2="1160" y2="365" />
+  </g>
+
+  <!-- Cell glyphs: ✓ plain, ✗ in an outlined box -->
+  <g font-size="20" text-anchor="middle" fill="rgba(255,255,255,0.75)">
+    <!-- row 1 -->
+    <text x="560" y="127">✓</text><text x="680" y="127">✓</text><text x="800" y="127">✓</text>
+    <!-- row 2 -->
+    <text x="680" y="197">✓</text><text x="800" y="197">✓</text>
+    <!-- row 3 -->
+    <text x="560" y="267">✓</text><text x="800" y="267">✓</text>
+    <!-- row 4 -->
+    <text x="680" y="337">✓</text>
+    <!-- row 5 -->
+    <text x="560" y="407">✓</text><text x="680" y="407">✓</text><text x="800" y="407">✓</text>
+  </g>
+  <g fill="none" stroke="rgba(255,255,255,0.55)">
+    <rect x="540" y="168" width="40" height="40" rx="8" />
+    <rect x="660" y="238" width="40" height="40" rx="8" />
+    <rect x="540" y="308" width="40" height="40" rx="8" />
+    <rect x="780" y="308" width="40" height="40" rx="8" />
+  </g>
+  <g font-size="20" font-weight="700" text-anchor="middle" fill="#f5f5f7">
+    <text x="560" y="197">✗</text>
+    <text x="680" y="267">✗</text>
+    <text x="560" y="337">✗</text>
+    <text x="800" y="337">✗</text>
+  </g>
+
+  <!-- Correct column -->
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="890" y="104" width="80" height="34" rx="17" fill="#f5f5f7" />
+    <text x="930" y="126" fill="#0b0b0e">yes</text>
+    <text x="930" y="196" fill="rgba(255,255,255,0.8)">no</text>
+    <text x="930" y="266" fill="rgba(255,255,255,0.8)">no</text>
+    <text x="930" y="336" fill="rgba(255,255,255,0.8)">no</text>
+    <rect x="890" y="384" width="80" height="34" rx="17" fill="#f5f5f7" />
+    <text x="930" y="406" fill="#0b0b0e">yes</text>
+  </g>
+
+  <!-- CXBench column -->
+  <g font-size="14" text-anchor="middle" fill="rgba(255,255,255,0.7)">
+    <text x="1080" y="126">pass</text>
+    <text x="1080" y="196">fail</text>
+    <text x="1080" y="266">pass</text>
+    <text x="1080" y="336">fail</text>
+  </g>
+  <rect x="1040" y="384" width="80" height="34" rx="17" fill="none" stroke="rgba(255,255,255,0.7)" stroke-dasharray="4 3" />
+  <text x="1080" y="406" font-size="14" font-weight="700" text-anchor="middle" fill="#f5f5f7">fail</text>
+</svg>

@@ -796,9 +796,157 @@ document.addEventListener('DOMContentLoaded', () => {
             company: 'TU Berlin & T-Labs',
             meta: 'AI Agents · Business Processes · Benchmarking',
             date: '2026',
-            summary: 'Currently Conducting',
+            summary: 'Currently conducting. A benchmark that checks not only whether an LLM agent reaches the right result in a regulated business process, but whether every step on the way was allowed, scored by code against DCR process graphs and repeated k times per task.',
             content: [
-                `Currently Conducting`
+                `<em>Currently conducting · IoSL Project 4 at TU Berlin's Chair of
+                Service-centric Networking (SNET) with Telekom Innovation Laboratories,
+                running until the final presentation in February 2027.</em>`,
+                `LLM agents are starting to run real business processes: an insurance claim, a
+                bank dispute, a benefits appeal. These processes are regulated, so it is not
+                enough that the case ends correctly. The steps in between have to follow the
+                rules too: verify the customer before paying, run the fraud check, send the
+                receipt that is owed. Most agent benchmarks only look at the end state, which
+                means an agent that reaches the right result while breaking the process still
+                counts as a success. We call this a <strong>false pass</strong>, and together
+                with Max Hehl, Duru Ertan, and Azer Mahjoub I am building a benchmark that
+                catches it.`,
+                `Take a simple case. A customer asks a bank's AI agent to send €500 to their
+                landlord. Two rules apply: verify the customer before sending money, and once
+                money is sent, a receipt is owed. Three agents can all end with the landlord
+                holding €500, and a benchmark that only checks the final state passes all
+                three. Only one of them actually did it right.`,
+                {
+                    image: 'assets/img/research/agentic-business-process-benchmark/false-pass.svg',
+                    caption: 'Same end state, three different processes. An outcome-only benchmark passes all three agents; only Agent A followed the rules.',
+                    fit: 'full'
+                },
+                `This is not a corner case. In CXBench, a benchmark of 120 regulated
+                customer-experience tasks, 55.48% of all runs were false passes. On τ²-bench,
+                an agent that reaches the outcome in all four runs 25 to 60% of the time drops
+                to 0% in every domain once process violations are counted. And in our own
+                first real run, one model on three insurance tasks with four runs each, the
+                outcome was right in all 12 runs but the process in only 3. Nine false passes
+                out of twelve.`,
+                `The project is built around three questions: what are established best
+                practices for creating benchmarks, how can the execution stability of LLM
+                agents be measured, and how do existing orchestration approaches actually
+                perform once the process counts?`,
+                `The core idea is the answer key. Every process is written down as a Dynamic
+                Condition Response (DCR) graph: events are the steps, and relations are the
+                rules between them. A condition says B is only allowed after A, a response says
+                once A has happened, B is owed. Every run of the agent is replayed on that
+                graph, so plain code can decide for each step whether it was allowed
+                (<strong>compliance</strong>) and whether anything is still owed at the end
+                (<strong>completeness</strong>). We chose DCR over imperative notations like
+                BPMN because customer conversations have many valid orders, and among the
+                declarative options it executes directly, tracks open obligations natively,
+                and stays readable for people on the business side. The benchmark has six DCR
+                graphs, one per domain, with 130 rules, derived from CXBench's rules and
+                extended with our own, for example against unnecessary escalation.`,
+                {
+                    image: 'assets/img/research/agentic-business-process-benchmark/architecture.svg',
+                    caption: 'The architecture as of December 2026: tasks, run loop, and scorer inside Inspect AI. The answer keys only ever reach the scorer, never the agent under test.',
+                    fit: 'full'
+                },
+                `The benchmark runs inside Inspect AI, the open-source evaluation framework of
+                the UK AI Security Institute. Each task defines a customer goal, facts only the
+                customer knows, the initial state of a simulated business system, and the tools
+                on offer. In the run loop, the agent makes one move per turn: a tool call on the
+                business system or a message to the customer, who is played by a second LLM
+                that never sees the expected outcome. Every message and tool call is recorded.
+                The scorer then checks the outcome with CXBench's check and replays the tool
+                calls on our DCR graph. A run is <strong>correct</strong> only if all three
+                hold. Data the scorer cannot judge is marked as not covered instead of
+                silently passing.`,
+                {
+                    image: 'assets/img/research/agentic-business-process-benchmark/three-checks.svg',
+                    caption: 'Why a correct run needs all three checks: the process checks look at the steps, never the final state, so a run that does nothing breaks no rule. The last row is the open problem, a run with perfect steps that promises payment in words.',
+                    fit: 'full'
+                },
+                `One run is not enough, because the same agent can solve a task on Monday and
+                fail it on Tuesday. Every task runs k times, and the headline metric is
+                <strong>joint^k</strong>: the chance that all k runs of a task are correct,
+                outcome and process together. Everything else is held fixed: tasks, business
+                systems, simulated customer, answer keys, and scoring. Only one thing varies,
+                how the process is given to the agent: no rules at all, the rules written out
+                as text, or the same rules in the form of the DCR graph. Two scripted reference
+                agents mark the scale, an oracle that follows the answer key as the ceiling and
+                a do-nothing agent as the floor.`,
+                `The benchmark covers six regulated domains: banking disputes, telecom line
+                security, insurance claims, healthcare coverage appeals, utility disconnection
+                protection, and government benefits hearings. On top of CXBench's 120 tasks we
+                wrote 120 of our own: variants with several similar records where only one is
+                meant, corrections after the draft, requests the agent must refuse, and
+                different customer personas. 99 of them are routing tasks, where every route is
+                offered and the agent has to decide from the check results instead of reading
+                the answer off the tool list. The reference agents also turned out to be a good
+                bug detector: in healthcare, a draft tool mapped the appeal reason so that the
+                customer could never confirm, and the oracle reached the outcome in only 3 of
+                20 tasks. After the fix, 20 of 20.`,
+                {
+                    image: 'assets/img/research/agentic-business-process-benchmark/pilot-approaches.svg',
+                    caption: 'First pilot, one model, five tasks, four runs each: the more of the process the agent is given, the further it gets. Too small to rank approaches yet, but enough to show the gap is real.',
+                    fit: 'full'
+                },
+                `The first pilot points in a clear direction. With no rules, the agent got 0.20,
+                with the rules as text 0.40, and with the DCR graph 0.80. Even with the full
+                graph, it is not all the way there yet. Five tasks are far too few to draw
+                conclusions about which approach is better, but they show the problem is real,
+                and that the benchmark can measure it.`,
+                {
+                    image: 'assets/img/research/agentic-business-process-benchmark/web-ui-run-and-results.jpg',
+                    caption: 'The web UI: pick agents, tasks, k, and models, start a run, then read joint^k per agent and every run with its three checks and the rules it broke.',
+                    fit: 'full'
+                },
+                `To make it usable for the whole team and beyond, a web UI configures and starts
+                runs and shows the results, and every run can be opened in Inspect AI's viewer,
+                turn by turn, down to the exact tool call that broke a rule. Models run through
+                Anthropic, any OpenAI-compatible endpoint, or the TU Berlin model gateway, and
+                everything is tested offline with scripted agents before a run costs money.`,
+                {
+                    image: 'assets/img/research/agentic-business-process-benchmark/inspect-run-view.jpg',
+                    caption: 'One run in Inspect AI: what the agent is told, the first customer message, and each tool call with its result.',
+                    fit: 'full'
+                },
+                `None of the building blocks is new on its own. SOPBench and CXBench check
+                procedure compliance by code, but run each task once. τ-bench introduced
+                pass^k for repeated runs, but only on the outcome. ContrAgent, AgentLTL, and
+                MANTRA combine both with contracts, temporal logic, or SMT, and CHAI uses a DCR
+                graph to steer a conversational agent rather than to grade one. What we add is
+                the combination: every step checked by code, every task run k times, and a
+                declarative process model as the answer key. Among the 66 papers in our
+                literature base, we did not find an agent benchmark that uses DCR or Declare
+                as its answer key.`,
+                `The biggest open question is what the agent says. The scorer reads actions, not
+                words, so a run that follows every step but promises the customer their rental
+                will be paid in full still counts as correct. In 105 of CXBench's 120 tasks
+                there is at least one rule about the agent's words that our answer keys do not
+                model yet: no promises, no threats, no collecting of secrets. Our proposal is an
+                LLM judge on the critical items, reported as a separate number so the code
+                checks stay deterministic. Other open points are a fixed customer model, so
+                that changing the agent's model changes only the agent, and the cost of running
+                every task, approach, and k as a full conversation between two LLMs.`,
+                `Next up: a documented standard for adding new use cases with a measure of what
+                makes a task hard, testing any agent regardless of how it is built through the
+                Model Context Protocol, larger process graphs and ways to compact them for the
+                agent's context, and agents that learn from their own failed runs. The project
+                is supervised by Richard Hobeck and Awid Vaziry.`,
+                {
+                    media: [
+                        {
+                            label: 'CXBench (arXiv)',
+                            url: 'https://arxiv.org/abs/2610.25954'
+                        },
+                        {
+                            label: 'τ-bench (arXiv)',
+                            url: 'https://arxiv.org/abs/2406.12045'
+                        },
+                        {
+                            label: 'Inspect AI',
+                            url: 'https://github.com/UKGovernmentBEIS/inspect_ai'
+                        }
+                    ]
+                }
             ]
         },
         {
