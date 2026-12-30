@@ -793,7 +793,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'agentic-business-process-benchmark',
             title: 'Benchmarking Agentic Business Process Execution',
-            company: 'TU Berlin & T-Labs',
+            company: 'T-Labs, Internet of Services Lab',
             meta: 'AI Agents · Business Processes · Benchmarking',
             date: '2026',
             summary: 'Currently conducting. A benchmark that checks not only whether an LLM agent reaches the right result in a regulated business process, but whether every step on the way was allowed, scored by code against DCR process graphs and repeated k times per task.',
@@ -952,7 +952,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'machine-behavior-agent-norms',
             title: 'Do AI Agents Develop Social Norms?',
-            company: 'Max Planck Institute x TU Berlin, Machine and Behavior',
+            company: 'Max Planck Institute, Machine and Behavior',
             meta: 'Multi-Agent · NLP · Causal Inference',
             date: '2026',
             summary: 'Research proposal and A0 poster on whether AI agents on Moltbook, an agent-only social network, form their own conventions, and whether karma pushes them toward conformity.',
@@ -1063,7 +1063,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'bachelors-thesis',
             title: "Bachelor's Thesis",
-            company: 'TU Berlin, Artificial Intelligence and Land Use Change',
+            company: 'TU Berlin, Department Artificial Intelligence and Land Use Change',
             meta: 'Transformers · Time Series · PyTorch',
             date: '2025',
             summary: 'Transformer-based forecasting for groundwater level prediction across 238 monitoring stations in Brandenburg, comparing four architectures and two training strategies.',
