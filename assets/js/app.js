@@ -1137,21 +1137,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const researchNav = document.getElementById('research-nav');
     const researchDetail = document.getElementById('research-detail');
     const mobileNavQuery = window.matchMedia('(max-width: 899px)');
-    let activeProjectId = mobileNavQuery.matches ? null : projects[0].id;
+    // Research comes first in the sidebar, so its first entry is open by default.
+    const defaultItem = researchItems[0] || projects[0];
+    let activeProjectId = mobileNavQuery.matches ? null : defaultItem.id;
 
     function renderResearchNavigation() {
         if (!researchNav) return;
 
         const navSections = [
-            { label: 'Projects', items: projects },
-            { label: 'Research', items: researchItems }
+            { label: 'Research', items: researchItems },
+            { label: 'Projects', items: projects }
         ];
 
         researchNav.innerHTML = navSections.map((section) => {
             const sectionItems = section.items.map((project) => {
                 const isActive = project.id === activeProjectId;
                 const isHint = mobileNavQuery.matches && !activeProjectId
-                    && section.label === 'Projects' && project.id === projects[0].id;
+                    && project.id === defaultItem.id;
                 return `
                     <button class="research-item ${isActive ? 'is-active' : ''}" type="button" data-project-id="${project.id}" aria-pressed="${isActive}">
                         <span class="research-item-header">
@@ -1341,7 +1343,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderResearchDetail() {
         if (!researchDetail) return;
 
-        const project = [...projects, ...researchItems].find((item) => item.id === activeProjectId) || projects[0];
+        const project = [...projects, ...researchItems].find((item) => item.id === activeProjectId) || defaultItem;
 
         researchDetail.innerHTML = buildDetailArticleHTML(project);
         animateDetailCard(researchDetail);
@@ -1351,7 +1353,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     mobileNavQuery.addEventListener('change', (event) => {
         if (!event.matches && !activeProjectId) {
-            activeProjectId = projects[0].id;
+            activeProjectId = defaultItem.id;
         }
         renderResearchNavigation();
         renderResearchDetail();
